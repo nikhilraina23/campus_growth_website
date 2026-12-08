@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const ambassadorController_1 = require("../controllers/ambassadorController");
+const auth_1 = require("../middleware/auth");
+const validation_1 = require("../middleware/validation");
+const ambassadorValidator_1 = require("../validators/ambassadorValidator");
+const router = (0, express_1.Router)();
+router.post('/', auth_1.authenticate, (0, auth_1.authorize)('ADMIN'), (0, validation_1.validate)(ambassadorValidator_1.createAmbassadorSchema), ambassadorController_1.ambassadorController.createAmbassador);
+router.get('/', auth_1.authenticate, (0, auth_1.authorize)('ADMIN'), ambassadorController_1.ambassadorController.getAmbassadors);
+router.get('/leaderboard', auth_1.authenticate, ambassadorController_1.ambassadorController.getLeaderboard);
+router.get('/me/analytics', auth_1.authenticate, (0, auth_1.authorize)('AMBASSADOR'), ambassadorController_1.ambassadorController.getAmbassadorAnalytics);
+router.get('/:id', auth_1.authenticate, (0, auth_1.authorize)('ADMIN'), ambassadorController_1.ambassadorController.getAmbassadorById);
+router.patch('/:id', auth_1.authenticate, (0, auth_1.authorize)('ADMIN'), (0, validation_1.validate)(ambassadorValidator_1.updateAmbassadorSchema), ambassadorController_1.ambassadorController.updateAmbassador);
+router.delete('/:id', auth_1.authenticate, (0, auth_1.authorize)('ADMIN'), ambassadorController_1.ambassadorController.deleteAmbassador);
+exports.default = router;

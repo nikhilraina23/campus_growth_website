@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const referralController_1 = require("../controllers/referralController");
+const rateLimit_1 = require("../middleware/rateLimit");
+const router = (0, express_1.Router)();
+router.get('/validate/:code', rateLimit_1.apiLimiter, referralController_1.referralController.validateReferralCode);
+router.post('/:code/click', rateLimit_1.apiLimiter, referralController_1.referralController.trackReferralClick);
+router.post('/:code/form-start', rateLimit_1.apiLimiter, referralController_1.referralController.trackFormStart);
+router.get('/analytics', referralController_1.referralController.getReferralAnalytics);
+exports.default = router;
