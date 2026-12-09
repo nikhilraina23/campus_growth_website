@@ -1,6 +1,19 @@
+# Neon local config
 .neon
+
+# Dependencies
 node_modules/
-.env
-.env.local
-server/.env
+**/node_modules/
+
+# Build output
 dist/
+**/dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
