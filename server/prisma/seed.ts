@@ -58,7 +58,11 @@ async function main() {
 
   // Create Admin User
   console.log('👤 Creating admin user...');
-  const adminPassword = await bcrypt.hash('ChangeMe#2026', 10);
+  const adminPlainPassword = process.env.ADMIN_PASSWORD;
+  if (!adminPlainPassword || adminPlainPassword.length < 12) {
+    throw new Error('ADMIN_PASSWORD env var (min 12 chars) is required to seed the admin user');
+  }
+  const adminPassword = await bcrypt.hash(adminPlainPassword, 10);
   const admin = await prisma.user.create({
     data: {
       email: 'admin@campusgrowth.in',
@@ -72,7 +76,7 @@ async function main() {
       }
     }
   });
-  console.log('✅ Admin user created: admin@campusgrowth.in / ChangeMe#2026');
+  console.log('✅ Admin user created: admin@campusgrowth.in');
 
   // Create Campaign
   console.log('📢 Creating campaign...');
