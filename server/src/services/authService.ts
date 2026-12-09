@@ -49,7 +49,6 @@ export const authService = {
     email: string;
     password: string;
     fullName?: string;
-    role?: 'ADMIN' | 'AMBASSADOR' | 'STUDENT';
   }) {
     const existingUser = await prisma.user.findUnique({
       where: { email: data.email }
@@ -65,7 +64,7 @@ export const authService = {
       data: {
         email: data.email,
         passwordHash,
-        role: data.role || 'STUDENT',
+        role: 'STUDENT',
         profile: data.fullName ? {
           create: { fullName: data.fullName }
         } : undefined
